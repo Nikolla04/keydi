@@ -1,0 +1,274 @@
+@page "/home"
+@using BL
+@using DL
+page "/home"
+@rendermode InteractiveServer
+@inject EventService EventService
+
+<PageTitle>EventHub</PageTitle>
+<h1>Događaji</h1>
+<a class="btn btn-primary mb-3" href="add">+ Novi događaj</a>
+<table class="table table-hover">
+ <thead class="table-dark">
+ <tr>
+ <th>Naziv</th>
+ <th>Grad</th>
+ <th>Datum</th>
+ <th>Mesta</th>
+ <th>Cena</th>
+ <th></th>
+ </tr>
+ </thead>
+ <tbody>
+		@foreach (Event e in events)
+		{
+	 <tr>
+	 <td>@e.Name</td>
+	 <td>@e.City</td>
+	 <td>@e.EventDate.ToString("dd.MM.yyyy.")</td>
+	 <td>@e.Capacity</td>
+	 <td>@(e.Price == 0 ? "besplatno" : $"{e.Price:N0} din")</td>
+	 <td>
+	 <button class="btn btn-sm btn-outline-danger"
+	 @onclick="() => Delete(e)">Obriši</button>
+	 </td>
+	 </tr>
+		}
+ </tbody>
+</table>
+<p class="text-muted">Ukupno događaja: @events.Count</p>
+@code {
+	private List<Event> events = new List<Event>();
+	protected override void OnInitialized()
+	{
+		events = EventService.GetAll();
+	}
+	private void Delete(Event IdEvent)
+	{
+		EventService.Delete(IdEvent);
+		events = EventService.GetAll(); // ponovo učitaj tabelu
+	}
+}
+
+
+
+
+drugiii
+
+
+
+
+@page "/renthub" 
+@using BL
+@using DL
+
+@rendermode InteractiveServer 
+
+@inject RentalService RentalService 
+
+
+
+<PageTitle>RentHub</PageTitle> 
+
+
+
+<h1>Iznajmljivanja</h1> 
+
+
+
+<a class="btn btn-primary mb-3" href="add">+ Novo iznajmljivanje</a> 
+
+
+
+<table class="table table-hover"> 
+
+    <thead class="table-dark"> 
+
+        <tr> 
+
+            <th>Kupac</th> 
+
+            <th>Automobil</th> 
+
+            <th>Od</th> 
+
+            <th>Dana</th> 
+
+            <th>Cena/dan</th> 
+
+            <th>Ukupno (din)</th> 
+
+            <th></th> 
+
+        </tr> 
+
+    </thead> 
+
+    <tbody> 
+
+        @foreach (Rental r in rentals)
+
+        { 
+
+                <tr> 
+
+                    <td>@r.Customer</td> 
+
+                    <td>@r.CarModel</td> 
+
+                    <td>@r.StartDate.ToString("dd.MM.yyyy.")</td> 
+
+                    <td>@r.Days</td> 
+
+                    <td>@r.PricePerDay.ToString("N0") din</td> 
+
+                    <td> 
+
+                        <strong>@RentalService.CalculateTotal(r).ToString("N0")</strong> 
+
+                    @if (r.Days >= 7)
+
+                    { 
+
+                                <span class="badge bg-success ms-1">-10%</span> 
+
+                    } 
+
+                    </td> 
+
+                    <td> 
+
+                        <button class="btn btn-sm btn-outline-danger" 
+
+                                @onclick="() => Delete(r)">Obriši</button> 
+
+                    </td> 
+
+                </tr> 
+
+        } 
+
+    </tbody> 
+
+</table> 
+
+
+
+<p class="fs-5"> 
+
+    Ukupan prihod: 
+
+    <strong>@RentalService.CalculateRevenue(rentals).ToString("N0") din</strong> 
+
+</p> 
+
+
+
+@code { 
+
+    private List<Rental> rentals = new List<Rental>();
+
+
+
+    protected override void OnInitialized()
+
+    {
+
+        rentals = RentalService.GetAll();
+
+    }
+
+
+
+    private void Delete(Rental IdRental)
+
+    {
+
+        RentalService.Delete(IdRental);
+
+        rentals = RentalService.GetAll();     // ponovo učitaj tabelu 
+
+    } 
+
+} 
+
+
+
+
+
+treciiiii bez addd dela
+
+
+@page "/home"
+@rendermode InteractiveServer
+@using DataLayer
+@using BusinessLayer
+@inject VoznjaBusiness VoznjaService
+
+<PageTitle>Taxi - Vožnje</PageTitle>
+
+<h3>Lista svih vožnji</h3>
+
+@if (voznje == null)
+{
+        <p><em>Učitavanje...</em></p>
+}
+else
+{
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Početna lokacija</th>
+                    <th>Krajnja lokacija</th>
+                    <th>Cena</th>
+                    <th>Status</th>
+                    <th>Akcija</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var v in voznje)
+            {
+                        <tr>
+                            <td>@v.Id</td>
+                            <td>@v.PocetnaLokacija</td>
+                            <td>@v.KrajnjaLokacija</td>
+                            <td>@(v.Cena.HasValue ? $"{v.Cena.Value:N2} RSD" : "N/A")</td>
+                            <td>
+                                <span class="badge @(v.Status ? "bg-success" : "bg-warning text-dark")">
+                            @(v.Status ? "Završena" : "U toku")
+                                </span>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-primary" @onclick="() => PromeniStatus(v)">
+                            @(v.Status ? "Označi kao: U toku" : "Označi kao: Završena")
+                                </button>
+                            </td>
+                        </tr>
+            }
+            </tbody>
+        </table>
+}
+
+@code {
+    private List<Voznja>? voznje;
+
+    protected override void OnInitialized()
+    {
+        UcitajVoznje();
+    }
+
+    private void UcitajVoznje()
+    {
+        voznje = VoznjaService.GetAllVoznje();
+    }
+
+    private void PromeniStatus(Voznja voznja)
+    {
+        bool noviStatus = !voznja.Status;
+        if (VoznjaService.UpdateStatus(voznja.Id, noviStatus))
+        {
+            voznja.Status = noviStatus; // Ажурирање приказа у реалном времену
+        }
+    }
+}
