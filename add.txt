@@ -1,3 +1,10 @@
+
+Početna stranica prikazuje iznajmljivanja u tabeli: kupac, automobil, datum (dd.MM.yyyy.), broj dana, cena po danu i ukupno (iz CalculateTotal). Ispod tabele ispisati ukupan prihod (iz CalculateRevenue).  
+
+Stranica /add sa formom za novo iznajmljivanje koja prikazuje i ukupnu cenu; posle uspešnog upisa vraća se na tabelu, a poruka iz ArgumentException prikazuje se na stranici.  
+
+U svakom redu tabele dugme Obriši koje briše iznajmljivanje i osvežava tabelu.  
+
 prvi primer
 
 @page "/add" 
@@ -113,7 +120,11 @@ prvi primer
 
 
 
-
+• Početna stranica prikazuje događaje u tabeli: naziv, grad, datum (dd.MM.yyyy.), broj mesta i cenu;
+za cenu 0 ispisati „besplatno”. Ispod tabele ispisati ukupan broj događaja.
+• Stranica /add sa formom za novi događaj; posle uspešnog upisa vraća se na tabelu, a poruka iz
+ArgumentException prikazuje se na stranici.
+• U svakom redu tabele dugme Obriši koje briše događaj i osvežava tabelu. 
 
 drugi primer
 
