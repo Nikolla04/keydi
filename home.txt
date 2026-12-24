@@ -1,3 +1,6 @@
+Početna stranica prikazuje događaje u tabeli: naziv, grad, datum (dd.MM.yyyy.), broj mesta i cenu;
+za cenu 0 ispisati „besplatno”. Ispod tabele ispisati ukupan broj događaja. 
+
 @page "/home"
 @using BL
 @using DL
@@ -54,7 +57,7 @@ page "/home"
 
 
 drugiii
-
+Početna stranica prikazuje iznajmljivanja u tabeli: kupac, automobil, datum (dd.MM.yyyy.), broj dana, cena po danu i ukupno (iz CalculateTotal). Ispod tabele ispisati ukupan prihod (iz CalculateRevenue).  
 
 
 
